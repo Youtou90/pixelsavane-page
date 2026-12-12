@@ -528,3 +528,133 @@ html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-
 .ps-mbar{border-top:1px solid var(--t2)}
 .ps-mbar::before{display:none}
 }
+
+/* =====================================================================
+   PixelSavane™ · Refonte légère (déc. 2026)
+   Couche ajoutée en fin de feuille : elle remplace les réglages au-dessus
+   sans toucher au contenu. Pour revenir en arrière, supprimer ce bloc.
+   Idée directrice : « soleil de savane ». Un seul élément fort, les
+   boutons en dégradé orange-or ; tout le reste plus calme et plus aéré.
+   ===================================================================== */
+.ps,.ps-c{
+  --o:#FF8A1F;--o2:#FFA040;--o3:#E86B0C;--or:#FFC15A;
+  --sun:linear-gradient(135deg,#FFC15A 0%,#FF8A1F 48%,#F06A0E 100%);
+  --ink:#111113;--s1:#18181B;--s2:#212125;
+  --l:rgba(255,255,255,.08);--l2:rgba(255,255,255,.16);
+  --t2:#BDB9B3;--t3:#8F8B85;--v:#6FCF8A;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --r-s:10px;--r-m:14px;--r-l:22px;
+  --fs:Inter,"Segoe UI",Roboto,sans-serif;
+}
+body{background:#111113}
+.ps{background:var(--ink)}
+.ps-alt{background:#141416}
+
+/* Repères de section : plus discrets, sans majuscules forcées */
+.ps-eye{text-transform:none;letter-spacing:.01em;font-size:14px;font-weight:600;gap:9px}
+.ps-eye::before{width:7px;height:7px;border-radius:50%;background:var(--sun)}
+.ps-cap{text-transform:none;letter-spacing:.01em;font-size:12.5px}
+
+/* ---------- Boutons ---------- */
+.ps-btn{
+  min-height:50px;padding:0 24px;border-radius:999px;
+  font-family:var(--fs);font-weight:600;font-size:15.5px;letter-spacing:-.005em;
+  overflow:hidden;isolation:isolate;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease),background-color .25s,border-color .25s,color .25s;
+}
+.ps-btn svg{width:18px;height:18px}
+.ps-btn:active{transform:scale(.97);transition-duration:.1s}
+.ps-btn:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+
+/* Principal : le soleil */
+.ps-btn--o{
+  background:var(--sun);color:#1C0F03;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(120,40,0,.25),0 10px 28px -12px rgba(255,138,31,.75);
+}
+.ps-btn--o svg{box-sizing:content-box;width:16px;height:16px;padding:6px;margin-left:-10px;border-radius:50%;background:rgba(28,15,3,.12)}
+.ps-btn--o::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);
+  transform:translateX(-120%);
+}
+.ps-btn--o:active{background:var(--sun);filter:brightness(.95)}
+@media (hover:hover) and (pointer:fine){
+  .ps-btn:hover{transform:translateY(-1px)}
+  .ps-btn--o:hover{background:var(--sun);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(120,40,0,.25),0 16px 36px -12px rgba(255,138,31,.85)}
+  .ps-btn--o:hover::after{transform:translateX(120%);transition:transform .9s var(--ease)}
+}
+
+/* Secondaire : verre fumé */
+.ps-btn--line{
+  background:rgba(255,255,255,.05);border-color:var(--l2);color:var(--w);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.ps-btn--line:active{background:rgba(255,255,255,.1)}
+@media (hover:hover) and (pointer:fine){.ps-btn--line:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.3)}}
+
+/* Offres : contour orange léger */
+.ps-btn--tarif{background:rgba(255,138,31,.08);border-color:rgba(255,138,31,.45);color:var(--o2)}
+@media (hover:hover) and (pointer:fine){.ps-btn--tarif:hover{background:rgba(255,138,31,.14);border-color:var(--o);color:var(--or)}}
+
+.ps-btn--xl{min-height:56px;padding:0 30px;font-size:16.5px}
+.ps-hd__btn{min-height:42px;padding:0 18px;font-size:14.5px}
+.ps-hd__btn.ps-btn--o svg{padding:4px;margin-left:-8px}
+.ps-btn.ps-row__btn{min-height:44px;font-size:14.5px}
+.ps-btn.ps-tg-replay{border-radius:999px}
+.ps-soc .ps-btn,.ps-zoom .ps-btn{border-radius:50%}
+
+/* Pastilles de choix (filtres, onglets, ancres) */
+.ps-btn.ps-filtre,.ps-jump .ps-btn,.ps-onglets .ps-btn{min-height:40px;padding:0 16px;font-size:14px;border-color:var(--l2);background:rgba(255,255,255,.03)}
+.ps-btn.ps-filtre[aria-selected=true],.ps-onglets .ps-btn[aria-selected=true]{background:var(--w);color:var(--ink);border-color:var(--w)}
+
+/* Gros bouton WhatsApp de la page Contact */
+.ps-btn.ps-wa-xl{border-radius:var(--r-l);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 24px 60px -24px rgba(255,138,31,.6)}
+.ps-wa-xl .ps-wa-xl__ico svg{width:26px;height:26px;padding:0;margin:0;background:none}
+.ps-wa-xl__ico{border-radius:50%;background:rgba(28,15,3,.9)}
+
+/* Lien texte */
+.ps-lnk{color:var(--o2)}
+.ps-lnk:hover{color:var(--or)}
+
+/* Barre WhatsApp du téléphone : flottante, sans bandeau */
+.ps-mbar{background:linear-gradient(to top,rgba(17,17,19,.92) 55%,rgba(17,17,19,0));border-top:0;-webkit-backdrop-filter:none;backdrop-filter:none;padding-top:18px}
+.ps-mbar::before{display:none}
+.ps-mbar .ps-btn{min-height:54px;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 14px 34px -10px rgba(255,138,31,.7)}
+
+/* ---------- Formes : arrondis cohérents ---------- */
+.ps-card,.ps-fig,.ps-cta,.ps-form,.ps-gal,.ps-phone,.ps-phones figure,.ps-portrait figure,.ps-total,.ps-compo fieldset{border-radius:var(--r-l)}
+.ps-card{
+  background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0) 60%),var(--s1);
+  border-color:var(--l);
+  transition:transform .5s var(--ease),border-color .4s,box-shadow .5s var(--ease);
+}
+.ps-card:hover{transform:translateY(-4px);border-color:rgba(255,138,31,.35);box-shadow:0 30px 60px -32px rgba(0,0,0,.9),0 0 0 1px rgba(255,138,31,.08)}
+.ps-card:hover .ps-media img{transform:scale(1.04)}
+.ps-ico{border-radius:var(--r-m);background:rgba(255,138,31,.1);border-color:rgba(255,138,31,.18);color:var(--o2)}
+.ps-card:hover .ps-ico{transform:none;background:var(--sun);color:#1C0F03;border-color:transparent}
+.ps-tag,.ps-badge,.ps-mono-tags li,.ps-sign{border-radius:999px}
+.ps-tag{padding:5px 11px}
+.ps-tag--r{background:var(--sun);color:#1C0F03}
+.ps-tag--d{border-color:var(--l2)}
+.ps-field,.ps-check,.ps-skip{border-radius:var(--r-m)}
+.ps-field{border-color:var(--l2);background:rgba(255,255,255,.03)}
+.ps-field:focus{border-color:var(--o);box-shadow:0 0 0 4px rgba(255,138,31,.16)}
+.ps-check:has(input:checked){background:rgba(255,138,31,.1)}
+.ps-logo img,.ps-sign img,.ps-tg-av{border-radius:var(--r-s)}
+.ps-wa-xl__ico{border-radius:50%}
+.ps-phone__scr,.ps-phones img,.ps-portrait figcaption,.ps-apercu,.ps-zoom img{border-radius:var(--r-m)}
+.ps-faq summary{border-radius:var(--r-s)}
+.ps-faq summary::after{border-radius:50%;border-color:var(--l2)}
+.ps-hd{background:rgba(17,17,19,.78);border-bottom-color:var(--l)}
+
+/* Accents orange */
+.ps-step-n,.ps-etape .ps-num{background:var(--sun);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ps-track>div{background:var(--sun)}
+.ps-lvl i{border-radius:3px}
+.ps-lvl i.on{background:var(--sun)}
+.ps-cta{border-color:rgba(255,138,31,.4);background:radial-gradient(120% 140% at 100% 0%,rgba(255,138,31,.14),transparent 55%),var(--s1)}
+
+/* Mouvement : plus doux, moins de clignotements */
+.ps-px{opacity:.55;border-radius:2px}
+.ps-glow{background:radial-gradient(closest-side,rgba(255,138,31,.26),rgba(255,138,31,0))}
+@media (prefers-reduced-motion:reduce){.ps-btn--o::after{display:none}}
