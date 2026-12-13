@@ -658,3 +658,10 @@ body{background:#111113}
 .ps-px{opacity:.55;border-radius:2px}
 .ps-glow{background:radial-gradient(closest-side,rgba(255,138,31,.26),rgba(255,138,31,0))}
 @media (prefers-reduced-motion:reduce){.ps-btn--o::after{display:none}}
+
+/* Pied des pages de vente : signature et liens vers les autres services */
+.pv-ft .ps-ft-slogan{margin:0;font-family:var(--ft);font-weight:700;font-size:1.25rem;letter-spacing:-.02em;color:var(--w)}
+.pv-autres{display:flex;flex-direction:column;gap:10px}
+.pv-autres__liens{display:flex;flex-wrap:wrap;gap:8px}
+.pv-autres .ps-btn{min-height:40px;padding:0 16px;font-size:14px}
+.pv-pixel a{color:var(--o2);text-underline-offset:3px}
